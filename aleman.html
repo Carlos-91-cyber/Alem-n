@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión de Pronunciación en Alemán Técnico</title>
+<style>
+  :root {
+    --azul:    #1a56a0;
+    --azul-claro: #e8f0fb;
+    --verde:   #1a7a50;
+    --verde-claro: #e6f4ee;
+    --rojo:    #c0392b;
+    --rojo-claro: #fdecea;
+    --naranja: #d35400;
+    --naranja-claro: #fff3e6;
+    --morado:  #6c3483;
+    --morado-claro: #f5eef8;
+    --gris:    #f4f6f9;
+    --gris-borde: #d1d8e0;
+    --texto:   #1a1a2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--texto);
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── PORTADA ─────────────────────────────────────── */
+  .cover {
+    background: linear-gradient(135deg, #1a56a0 0%, #6c3483 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+  .cover h1 { font-size: 2.4em; margin-bottom: 12px; letter-spacing: 1px; }
+  .cover .subtitle { font-size: 1.2em; opacity: .85; margin-bottom: 30px; }
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    border: 2px solid rgba(255,255,255,.5);
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-size: 1em;
+    margin: 6px;
+  }
+  .cover .sources {
+    margin-top: 40px;
+    font-size: .85em;
+    opacity: .75;
+  }
+
+  /* ── PLAN DE ESTUDIO ────────────────────────────── */
+  .weekly-plan {
+    padding: 30px 40px;
+    background: var(--gris);
+    page-break-after: always;
+  }
+
+  /* ── ACTIVIDADES ────────────────────────────────── */
+  .actividad {
+    padding: 30px 40px;
+    page-break-before: always;
+  }
+
+  .act-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid;
+  }
+  .act-num {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5em; font-weight: 900; color: #fff;
+    flex-shrink: 0;
+  }
+  .act-header h2 { font-size: 1.5em; }
+  .act-header p  { font-size: .9em; margin-top: 2px; }
+
+  /* color por actividad */
+  .a1 .act-header { border-color: var(--azul); }
+  .a1 .act-num    { background: var(--azul); }
+  .a2 .act-header { border-color: var(--verde); }
+  .a2 .act-num    { background: var(--verde); }
+  .a3 .act-header { border-color: var(--rojo); }
+  .a3 .act-num    { background: var(--rojo); }
+  .a4 .act-header { border-color: var(--naranja); }
+  .a4 .act-num    { background: var(--naranja); }
+  .a5 .act-header { border-color: var(--morado); }
+  .a5 .act-num    { background: var(--morado); }
+
+  /* ── SECCIONES INTERNAS ─────────────────────────── */
+  .section {
+    margin: 22px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--gris-borde);
+  }
+  .section-header {
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: .95em;
+    letter-spacing: .3px;
+  }
+  .section-body { padding: 16px; background: #fff; }
+
+  .a1 .section-header { background: var(--azul-claro); color: var(--azul); }
+  .a2 .section-header { background: var(--verde-claro); color: var(--verde); }
+  .a3 .section-header { background: var(--rojo-claro); color: var(--rojo); }
+  .a4 .section-header { background: var(--naranja-claro); color: var(--naranja); }
+  .a5 .section-header { background: var(--morado-claro); color: var(--morado); }
+
+  /* ── TIPS ───────────────────────────────────────── */
+  .tip {
+    background: #fffbea;
+    border-left: 4px solid #f1c40f;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: .9em;
+  }
+  .tip strong { color: #8a6c00; }
+
+  /* ── TABLAS ─────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: .9em;
+  }
+  th {
+    background: var(--azul);
+    color: #fff;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .a2 th { background: var(--verde); }
+  .a3 th { background: var(--rojo); }
+  .a4 th { background: var(--naranja); }
+  .a5 th { background: var(--morado); }
+
+  td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--gris-borde);
+  }
+  tr:nth-child(even) td { background: var(--gris); }
+
+  /* ── FONÉTICA ───────────────────────────────────── */
+  .ipa {
+    font-family: 'Courier New', monospace;
+    background: #f0f4ff;
+    border: 1px solid #b8c8f0;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: .95em;
+    color: var(--azul);
+  }
+
+  /* ── CAJA DE RESPUESTA ──────────────────────────── */
+  .answer-box {
+    border: 1.5px dashed var(--gris-borde);
+    border-radius: 6px;
+    background: #fafafa;
+    min-height: 34px;
+    padding: 6px 10px;
+    margin: 4px 0 8px;
+    color: #999;
+    font-style: italic;
+    font-size: .85em;
+  }
+
+  /* ── PARES MÍNIMOS ──────────────────────────────── */
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .pair-card {
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 10px;
+    background: #fafafa;
+  }
+  .pair-card .word { font-weight: 700; color: var(--azul); }
+  .pair-card .ipa { font-size: .85em; }
+
+  /* ── STRESS (acentuación) ────────────────────────── */
+  .stress-ul { text-decoration: underline; font-weight: 900; }
+
+  /* ── SOLUCIONARIO ──────────────────────────────── */
+  .solutions {
+    background: var(--gris);
+    padding: 30px 40px;
+    page-break-before: always;
+  }
+  .solutions h2 { color: var(--azul); margin-bottom: 16px; }
+  .solutions h3 { color: var(--azul); margin: 20px 0 12px; }
+  .sol-item {
+    background: #fff;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border-left: 4px solid var(--verde);
+  }
+  .sol-correct { color: var(--verde); font-weight: 700; }
+
+  /* ── REFERENCIAS ────────────────────────────────── */
+  .refs {
+    padding: 30px 40px;
+  }
+  .ref-card {
+    background: var(--gris);
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border-left: 4px solid var(--azul);
+  }
+  .ref-card h4 { color: var(--azul); margin-bottom: 8px; }
+  .ref-card p { font-size: .9em; line-height: 1.7; }
+  .ref-card em { color: #888; }
+
+  .yt-card {
+    display: flex;
+    gap: 16px;
+    background: #fff3e6;
+    border-left: 4px solid var(--naranja);
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+  }
+  .yt-icon {
+    background: #d35400;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .yt-card a { color: var(--naranja); font-weight: 700; }
+
+  /* ── IMPRESIÓN ──────────────────────────────────– */
+  @media print {
+    body { background: #fff; }
+    .cover, .weekly-plan, .actividad, .solutions, .refs { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ PORTADA ══════════════════ -->
+<div class="cover">
+  <h1>🎤 Pronunciación en Alemán Técnico</h1>
+  <p class="subtitle">Para Hispanohablantes • Nivel A1-A2</p>
+  <div style="margin:20px 0;">
+    <span class="badge">Ingeniería</span>
+    <span class="badge">Mecánica</span>
+    <span class="badge">Automatización</span>
+  </div>
+  <p style="font-size:1.05em; margin:30px 0; opacity:.95;">
+    Domina los 44 sonidos del alemán, especialmente aquellos que NO existen en español.<br>
+    Aprende a pronunciar términos técnicos con claridad y autoridad.
+  </p>
+  <div class="sources">
+    <p>Basado en:</p>
+    <p>Phonothek Intensiv (Langenscheidt) • Duden Aussprachewörterbuch • Deutsch für Ingenieure (Hueber)</p>
+  </div>
+</div>
+
+<!-- ══════════════════ PLAN SEMANAL ══════════════════ -->
+<div class="weekly-plan">
+  <h2 style="color:var(--azul); margin-bottom:20px;">📅 Plan de Estudio</h2>
+  <p style="margin-bottom:20px;"><strong>Objetivo:</strong> Superar los 5 desafíos fonéticos más grandes para hispanohablantes que aprenden alemán técnico.</p>
+  
+  <table>
+    <tr>
+      <th style="background:var(--azul);">Actividad</th>
+      <th style="background:var(--azul);">Tema Principal</th>
+      <th style="background:var(--azul);">Por Qué Importa</th>
+      <th style="background:var(--azul);">Tiempo Estimado</th>
+    </tr>
+    <tr>
+      <td><span class="stress-ul" style="color:var(--azul);">Actividad 1</span></td>
+      <td><strong>Das Alphabet und Buchstabieren</strong> (El Alfabeto y Deletreo)</td>
+      <td>En un taller, saber deletrear nombres de herramientas, piezas y materiales es CRÍTICO</td>
+      <td>25 min</td>
+    </tr>
+    <tr>
+      <td><span class="stress-ul" style="color:var(--verde);">Actividad 2</span></td>
+      <td><strong>Die CH-Laute</strong> (Los Sonidos CH)</td>
+      <td>Confundir "Licht" (luz) con "Loch" (agujero) en una instrucción técnica = catástrofe</td>
+      <td>30 min</td>
+    </tr>
+    <tr>
+      <td><span class="stress-ul" style="color:var(--rojo);">Actividad 3</span></td>
+      <td><strong>Vokale: Lang vs. Kurz</strong> (Vocales Largas vs. Cortas)</td>
+      <td>"Staat" vs "Stadt", "fühlen" vs "füllen" cambian completamente el significado</td>
+      <td>30 min</td>
+    </tr>
+    <tr>
+      <td><span class="stress-ul" style="color:var(--naranja);">Actividad 4</span></td>
+      <td><strong>Problematische Konsonanten</strong> (Consonantes Difíciles)</td>
+      <td>La R uvular alemana, la S sonora y PF son imposibles sin entrenamiento específico</td>
+      <td>35 min</td>
+    </tr>
+    <tr>
+      <td><span class="stress-ul" style="color:var(--morado);">Actividad 5</span></td>
+      <td><strong>Wortbetonung und Satzmelodie</strong> (Acento y Entonación)</td>
+      <td>Dar una orden de seguridad con la entonación correcta transmite autoridad y claridad</td>
+      <td>30 min</td>
+    </tr>
+  </table>
+  
+  <div class="tip" style="margin-top:20px;">
+    <strong>💡 Consejo de Estudio:</strong> No intentes aprender toda la sesión de una vez. La fonética requiere práctica repetida. Haz una actividad por día, graba tu voz y compara con un hablante nativo.
+  </div>
+</div>
+
+<!-- ══════════════════ ACTIVIDAD 1 ══════════════════ -->
+<div class="actividad a1">
+  <div class="act-header">
+    <div class="act-num">1</div>
+    <div>
+      <h2>Das Alphabet und Buchstabieren</h2>
+      <p>El Alfabeto y Deletreo en Alemán Técnico</p>
+    </div>
+  </div>
+
+  <!-- Introducción -->
+  <div class="section">
+    <div class="section-header">📖 ¿Por Qué Es Importante?</div>
+    <div class="section-body">
+      <p>En un entorno técnico/industrial, <strong>saber deletrear es supervivencia</strong>. Un mecánico necesita entender si le piden una "Schraube" (tornillo) o una "Schraube M6", y esto solo se logra deletreando correctamente.</p>
+      <p>El español tiene 27 letras; el alemán tiene 26 + 3 variantes especiales (Ä, Ö, Ü, ß). Estas NO son "adornos" ortográficos; son <strong>sonidos distintos</strong> con <strong>significado propio</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Tabla del alfabeto alemán con DIN -->
+  <div class="section">
+    <div class="section-header">🔤 Tabla DIN: Alfabeto Alemán Completo con Estándar de Deletreo</div>
+    <div class="section-body">
+      <p style="margin-bottom:12px;"><strong>Nota:</strong> En Alemania se usa el "Deutsches Buchstabierwort" (estándar DIN 5009-1) para deletrear de forma clara, especialmente en telefonía y técnica.</p>
+      <table>
+        <tr>
+          <th>Letra</th>
+          <th>Palabra Clave (DIN)</th>
+          <th>Ejemplo Técnico</th>
+          <th>IPA</th>
+        </tr>
+        <tr>
+          <td><strong>A</strong></td>
+          <td>Anton</td>
+          <td>Ampere (amperio)</td>
+          <td><span class="ipa">/a/</span></td>
+        </tr>
+        <tr>
+          <td><strong>B</strong></td>
+          <td>Berta</td>
+          <td>Bauteil (componente)</td>
+          <td><span class="ipa">/b/</span></td>
+        </tr>
+        <tr>
+          <td><strong>C</strong></td>
+          <td>Cäsar</td>
+          <td>CNC (fresadora)</td>
+          <td><span class="ipa">/tseː/</span></td>
+        </tr>
+        <tr>
+          <td><strong>D</strong></td>
+          <td>Dora</td>
+          <td>Drehmaschine (torno)</td>
+          <td><span class="ipa">/d/</span></td>
+        </tr>
+        <tr>
+          <td><strong>E</strong></td>
+          <td>Emil</td>
+          <td>Eisen (hierro)</td>
+          <td><span class="ipa">/eː/</span></td>
+        </tr>
+        <tr>
+          <td><strong>F</strong></td>
+          <td>Friedrich</td>
+          <td>Fräser (fresa/cortador)</td>
+          <td><span class="ipa">/ɛf/</span></td>
+        </tr>
+        <tr>
+          <td><strong>G</strong></td>
+          <td>Gustav</td>
+          <td>Gewinde (rosca)</td>
+          <td><span class="ipa">/ɡeː/</span></td>
+        </tr>
+        <tr>
+          <td><strong>H</strong></td>
+          <td>Heinrich</td>
+          <td>Hammer (martillo)</td>
+          <td><span class="ipa">/ha/</span></td>
+        </tr>
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Ida</td>
+          <td>Isolator (aislante)</td>
+          <td><span class="ipa">/i/</span></td>
+        </tr>
+        <tr>
+          <td><strong>J</strong></td>
+          <td>Julius</td>
+          <td>Joch (yugo, en mecánica)</td>
+          <td><span class="ipa">/jɔt/</span></td>
+        </tr>
+        <tr>
+          <td><strong>K</strong></td>
+          <td>Kaufmann</td>
+          <td>Kolben (pistón/émbolo)</td>
+          <td><span class="ipa">/ka/</span></td>
+        </tr>
+        <tr>
+          <td><strong>L</strong></td>
+          <td>Ludwig</td>
+          <td>Lager (rodamiento)</td>
+          <td><span class="ipa">/ɛl/</span></td>
+        </tr>
+        <tr>
+          <td><strong>M</strong></td>
+          <td>Martha</td>
+          <td>Motor (motor)</td>
+          <td><span class="ipa">/ɛm/</span></td>
+        </tr>
+        <tr>
+          <td><strong>N</strong></td>
+          <td>Nordpol</td>
+          <td>Nagel (clavo)</td>
+          <td><span class="ipa">/ɛn/</span></td>
+        </tr>
+        <tr>
+          <td><strong>O</strong></td>
+          <td>Otto</td>
+          <td>Ofen (horno/estufa)</td>
+          <td><span class="ipa">/o/</span></td>
+        </tr>
+        <tr>
+          <td><strong>P</strong></td>
+          <td>Paula</td>
+          <td>Platte (placa)</td>
+          <td><span class="ipa">/peː/</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q</strong></td>
+          <td>Quelle</td>
+          <td>Querschnitt (sección transversal)</td>
+          <td><span class="ipa">/kuː/</span></td>
+        </tr>
+        <tr>
+          <td><strong>R</strong></td>
+          <td>Richard</td>
+          <td>Rohr (tubo/conducto)</td>
+          <td><span class="ipa">/ɛʁ/</span></td>
+        </tr>
+        <tr>
+          <td><strong>S</strong></td>
+          <td>Samuel</td>
+          <td>Schraube (tornillo)</td>
+          <td><span class="ipa">/ɛs/</span></td>
+        </tr>
+        <tr>
+          <td><strong>T</strong></td>
+          <td>Theodor</td>
+          <td>Täter (herramienta) / Tisch (mesa)</td>
+          <td><span class="ipa">/teː/</span></td>
+        </tr>
+        <tr>
+          <td><strong>U</strong></td>
+          <td>Ulrich</td>
+          <td>Umdrehung (revolución/rpm)</td>
+          <td><span class="ipa">/u/</span></td>
+        </tr>
+        <tr>
+          <td><strong>V</strong></td>
+          <td>Viktor</td>
+          <td>Ventil (válvula)</td>
+          <td><span class="ipa">/fau/</span></td>
+        </tr>
+        <tr>
+          <td><strong>W</strong></td>
+          <td>Wilhelm</td>
+          <td>Welle (eje/árbol de transmisión)</td>
+          <td><span class="ipa">/veː/</span></td>
+        </tr>
+        <tr>
+          <td><strong>X</strong></td>
+          <td>Xanthippe</td>
+          <td>X-Achse (eje X, en CNC)</td>
+          <td><span class="ipa">/ɪks/</span></td>
+        </tr>
+        <tr>
+          <td><strong>Y</strong></td>
+          <td>Ypsilon</td>
+          <td>Y-Achse (eje Y, en CNC)</td>
+          <td><span class="ipa">/ʏpsilɔn/</span></td>
+        </tr>
+        <tr>
+          <td><strong>Z</strong></td>
+          <td>Zäpfel</td>
+          <td>Zeit (tiempo) / Zahnrad (engranaje)</td>
+          <td><span class="ipa">/tset/</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ä</strong></td>
+          <td>Äpfel</td>
+          <td>Mädchen (chica)</td>
+          <td><span class="ipa">/ɛ/</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ö</strong></td>
+          <td>Öl</td>
+          <td>Schön (bonito/hermoso)</td>
+          <td><span class="ipa">/œ/</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ü</strong></td>
+          <td>Übel</td>
+          <td>Müller (molinero, apellido común)</td>
+          <td><span class="ipa">/ʏ/</span></td>
+        </tr>
+        <tr>
+          <td><strong>ß</strong></td>
+          <td>Eszett/Scharf S</td>
+          <td>Straße (calle) / Größe (tamaño)</td>
+          <td><span class="ipa">/s/</span> (siempre sonoro)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ejercicio 1A -->
+  <div class="section">
+    <div class="section-header">✏️ Ejercicio 1A – Deletreo de Palabras Técnicas Comunes</div>
+    <div class="section-body">
+      <p><strong>Instrucción:</strong> Escucha cómo se deletrean estas palabras (imagina un colega diciéndolas por teléfono). Escribir en el recuadro cómo se escribiría la palabra completa.</p>
+      
+      <p style="margin:16px 0; font-weight:700;">1. Schraubenzieher (destornillador)</p>
+      <p style="font-style:italic; color:#666;">Se deletrea: S-C-H-R-A-U-B-E-N-Z-I-E-H-E-R</p>
+      <div class="answer-box"></div>
+
+      <p style="margin:16px 0; font-weight:700;">2. Drehmaschine (torno)</p>
+      <p style="font-style:italic; color:#666;">Deletrea esta tú solito. Pista: es una máquina que "dreh" (gira).</p>
+      <div class="answer-box"></div>
+
+      <p style="margin:16px 0; font-weight:700;">3. Metallbearbeitung (mecanizado/trabajado de metales)</p>
+      <div class="answer-box"></div>
+
+      <p style="margin:16px 0; font-weight:700;">4. Kunststoff (plástico)</p>
+      <div class="answer-box"></div>
+
+      <p style="margin:16px 0; font-weight:700;">5. Schleifer (amoladora/lijadora)</p>
+      <div class="answer-box"></div>
+    </div>
+  </div>
+
+  <!-- Ejercicio 1B: Números y códigos técnicos -->
+  <div class="section">
+    <div class="section-header">🔢 Ejercicio 1B – Deletreo de Números, Códigos y Especificaciones Técnicas</div>
+    <div class="section-body">
+      <p><strong>En un taller:</strong> Un colega da una especificación por teléfono. Tienes que entender si es DIN 912 o DIN 931, si es M6 o M8, si es ISO 4014 o ISO 4017. Una confusión = la pieza equivocada = obra detenida.</p>
+
+      <p style="margin:12px 0;"><strong>Pronunciación clave:</strong></p>
+      <ul style="margin-left:20px; line-height:1.8;">
+        <li><strong>DIN 912</strong>: /diː iː ɛn nɔɪnhʊndɐtˈtsvelːf/ (O simplemente: "DIN neunhundertzwölf")</li>
+        <li><strong>M6</strong>: /ɛm zɛks/ (M = Millimeter, 6 = seis)</li>
+        <li><strong>ISO 4014</strong>: /iː ɛs oː fɪʁˈtaʊzəntvɪɐfoːɐˈtsɛn/</li>
+        <li><strong>5,5 bar</strong>: /fʏnf kɔma fʏnf baːɐ̯/</li>
+      </ul>
+
+      <p style="margin:16px 0; font-weight:700;">Lee en voz alta (practica la pronunciación de números alemanes):</p>
+      <div style="padding:10px; background:#e8f0fb; border-radius:6px; margin:8px 0;">
+        <div>1. ISO 4017 → <span class="ipa">/iː ɛs oː nʊlfiʁzɛntˈziːpən/</span></div>
+        <div style="margin-top:8px;">2. DIN 931 → <span class="ipa">/diː iː ɛn nɔɪnhʊndɐtˈdraɪzɪk/</span></div>
+        <div style="margin-top:8px;">3. M8 × 1,25 → <span class="ipa">/ɛm axt kʀɔɪts aɪnˈkɔma tsveɪ fʏnf/</span></div>
+        <div style="margin-top:8px;">4. 2,5 bar (presión) → <span class="ipa">/tsveɪ kɔma fʏnf baːɐ/</span></div>
+        <div style="margin-top:8px;">5. 800 rpm → <span class="ipa">/axtˈhʊndɐt ʊmˈdʀeːʊŋən pro ˈmiːnʊtə/</span></div>
+      </div>
+
+      <div class="answer-box"></div>
+    </div>
+  </div>
+
+  <!-- Consejo práctico -->
+  <div class="tip">
+    <strong>💡 Consejo Práctico para Hispanohablantes:</strong> En alemán, los números se dicen "completos" (no como en inglés "four twenty"). Además, en especificaciones técnicas, se dice "cinco coma cinco bar" (con coma, no punto). El punto en alemán es para miles: 1.000 = mil, 1,5 = uno coma cinco.
+  </div>
+
+</div>
+
+<!-- ══════════════════ ACTIVIDAD 2 ══════════════════ -->
+<div class="actividad a2">
+  <div class="act-header">
+    <div class="act-num">2</div>
+    <div>
+      <h2>Die CH-Laute</h2>
+      <p>Los Sonidos CH: El Desafío Fonético Más Grande</p>
+    </div>
+  </div>
+
+  <!-- Introducción -->
+  <div class="section">
+    <div class="section-header">📖 ¿Por Qué Es Importante?</div>
+    <div class="section-body">
+      <p><strong>Problema:</strong> El español NO tiene sonidos CH. Tenemos /tʃ/ (como en "muchacho") pero el alemán tiene DOS sonidos CH completamente diferentes, y confundirlos <strong>cambia el significado de palabras críticas</strong>.</p>
+      <p style="margin-top:12px;"><strong>Ejemplo técnico:</strong></p>
+      <ul style="margin-left:20px;">
+        <li>"<strong>Licht</strong>" (luz) = /lɪçt/ (ich-Laut) → fundamental en maquinaria</li>
+        <li>"<strong>Loch</strong>" (agujero) = /lɔx/ (ach-Laut) → también crítico en planos técnicos</li>
+      </ul>
+      <p style="margin-top:12px;">Un hispanohablante que no domine estos sonidos probablemente pronunciará ambos igual, causando confusión en el taller.</p>
+    </div>
+  </div>
+
+  <!-- Tabla explicativa -->
+  <div class="section">
+    <div class="section-header">🔊 Tabla Comparativa: /ç/ (ich-Laut) vs /x/ (ach-Laut)</div>
+    <div class="section-body">
+      <table>
+        <tr>
+          <th>Sonido</th>
+          <th>Posición en la Palabra</th>
+          <th>Articulación Física</th>
+          <th>Ejemplo Técnico</th>
+          <th>IPA</th>
+        </tr>
+        <tr>
+          <td><strong>/ç/ Ich-Laut</strong><br>(SUAVE)</td>
+          <td>Después de e, i, ä, ö, ü, diptongos</td>
+          <td>Lengua cerca del paladar duro. Aire sale friccionado. Cuerdas vocales SÍ vibran (fricativa palatal sorda)</td>
+          <td>Technik (técnica)<br>Chemie (química)<br>Mädchen (chica)</td>
+          <td><span class="ipa">/ç/</span></td>
+        </tr>
+        <tr>
+          <td><strong>/x/ Ach-Laut</strong><br>(DURO/GUTURAL)</td>
+          <td>Después de a, o, u, au</td>
+          <td>Lengua hacia la parte trasera (como en Spanish "jota" /x/, pero más suave). Fricativa velar sorda</td>
+          <td>Tachometer (tacómetro)<br>Bach (río/Bach, como el compositor)<br>Dach (techo)</td>
+          <td><span class="ipa">/x/</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Consejos articulatorios -->
+  <div class="section">
+    <div class="section-header">👅 Consejos de Articulación (Cómo Posicionar tu Boca)</div>
+    <div class="section-body">
+      <p style="margin-bottom:12px;"><strong>Para /ç/ (ich-Laut, suave):</strong></p>
+      <ol style="margin-left:20px;">
+        <li>Sonríe levemente (como si dijeras una vocal "i").</li>
+        <li>Lengua hacia ADELANTE, cerca del paladar duro (donde termina el techo de la boca duro).</li>
+        <li>Aire pasa friccionado pero suavemente.</li>
+        <li>Imagina que dices "hhh" pero con la lengua en la posición de /i/.</li>
+        <li><strong>Práctica:</strong> Di "/i/ /i/ /i/" y luego sustituye la /i/ con aire friccionado: /ç/ /ç/ /ç/. Sonará como "hi hi hi" pero sin la h clara.</li>
+      </ol>
+
+      <p style="margin:16px 0; margin-bottom:12px;"><strong>Para /x/ (ach-Laut, duro):</strong></p>
+      <ol style="margin-left:20px;">
+        <li>Abre la boca como si dijeras "a" o "o".</li>
+        <li>Lengua hacia ATRÁS, cerca de la vela del paladar (donde termina el paladar y empieza la garganta).</li>
+        <li>Aire pasa con más fricción y fuerza.</li>
+        <li>Es MÁS FUERTE que el /ç/. Casi como la "jota" española (/x/), pero diferente.</li>
+        <li><strong>Práctica:</strong> Di "/a/ /a/ /a/" y sustituye con fricación trasera: "ahhh" (pero la "h" sale de la garganta, no de la boca).</li>
+      </ol>
+
+      <div class="tip" style="margin-top:16px;">
+        <strong>💡 Truco para Hispanohablantes:</strong> Si hablas español de España, sabes cómo suena la "jota" (/x/). El ach-Laut alemán /x/ es SIMILAR pero menos friccionado. El ich-Laut /ç/ no existe en español; es completamente nuevo.
+      </div>
+    </div>
+  </div>
+
+  <!-- Pares mínimos -->
+  <div class="section">
+    <div class="section-header">🎯 Ejercicio 2A – Pares Mínimos (Minimalpaarе)</div>
+    <div class="section-body">
+      <p><strong>Instrucción:</strong> Escucha los pares. Pronuncia ambos. Nota la diferencia. Repite 3 veces cada par.</p>
+      
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Licht</div>
+          <div class="ipa">/lɪçt/ (luz)</div>
+          <div style="margin-top:6px; font-size:.8em; color:#666;">ich-Laut (suave)</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Loch</div>
+          <div class="ipa">/lɔx/ (agujero)</div>
+          <div style="margin-top:6px; font-size:.8em; color:#666;">ach-Laut (duro)</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">echt</div>
+          <div class="ipa">/ɛçt/ (auténtico/real)</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Acht</div>
+          <div class="ipa">/axt/ (ocho)</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Technik</div>
+          <div class="ipa">/ˈtɛçnɪk/ (técnica)</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Bach</div>
+          <div class="ipa">/bax/ (arroyo)</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Chemie</div>
+          <div class="ipa">/ˈçeːmiː/ (química)</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Dach</div>
+          <div class="ipa">/dax/ (techo)</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Mädchen</div>
+          <div class="ipa">/ˈmɛtçən/ (chica)</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Tachometer</div>
+          <div class="ipa">/taˈxɔmeːtɐ/ (tacómetro)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trabalenguas -->
+  <div class="section">
+    <div class="section-header">🌪️ Ejercicio 2B – Trabalenguas Alemanes (Zungenbrecher)</div>
+    <div class="section-body">
+      <p><strong>Instrucción:</strong> Lee lentamente. Practica hasta que puedas decirlo rápido sin errores.</p>
+
+      <p style="margin:16px 0; padding:10px; background:#e6f4ee; border-radius:6px;">
+        <strong>Zungenbrecher 1:</strong><br>
+        "Ich hoffe, ich höre hier richtig."<br>
+        <span class="ipa">/ɪç ˈhɔfə ɪç ˈhøːʁə ˈhiːʁ ˈʁɪçtɪk/</span><br>
+        <em>(Espero que escucho correctamente aquí.)</em>
+      </p>
+
+      <p style="margin:16px 0; padding:10px; background:#e6f4ee; border-radius:6px;">
+        <strong>Zungenbrecher 2:</strong><br>
+        "Drachenfutter für Drachendamen – Drachenblüten, nicht Dachziegel!"<br>
+        <span class="ipa">/ˈdʁaxənˌfʊtɐ fʏɐ̯ ˈdʁaxənˌdaːmən ˈdʁaxənˌblʏtən nɪçt ˈdaxˌtsiːɡəl/</span><br>
+        <em>(Comida de dragón para dragones damas – flores de dragón, ¡no tejas de techo!)</em>
+      </p>
+
+      <p style="margin:16px 0; padding:10px; background:#e6f4ee; border-radius:6px;">
+        <strong>Zungenbrecher 3 (Técnico):</strong><br>
+        "Ich prüfe, ob ich die Schraube richtig in das Loch gedreht habe."<br>
+        <span class="ipa">/ɪç ˈpʁyːfə ɔp ɪç diː ˈʃʁaʊbə ˈʁɪçtɪk ɪn das lɔx ɡəˈdʁeːt ˈhaːbə/</span><br>
+        <em>(Compruebo si he girado correctamente el tornillo en el agujero.)</em>
+      </p>
+
+      <div class="answer-box" style="height:80px;"></div>
+    </div>
+  </div>
+
+  <!-- Contexto técnico -->
+  <div class="section">
+    <div class="section-header">🏭 Ejercicio 2C – Contexto Técnico</div>
+    <div class="section-body">
+      <p><strong>Lee las instrucciones técnicas en voz alta. Presta atención a los CH.</strong></p>
+
+      <div style="padding:10px; background:#e6f4ee; border-radius:6px; margin:10px 0;">
+        <p><strong>1. Werkstatt (Taller):</strong><br>
+        "Überprüfe die Lochheit des Lochs mit dem Tachometer. Die Drehmaschine läuft auf 800 Umdrehungen."<br>
+        <span class="ipa">/ʏbɐˈpʁyːfə diː ˈlɔχhaɪt des lɔxs mɪt deːm ˈtaxɔmeːtɐ. diː ˈdʁeːmax<strong>ˈ</strong>iːnə lɔʊft ˈaʊf ˈaxtˈhʊndɐt ˈʊmˈdʁeːʊŋən/</span><br>
+        <em>(Verifica la perforación del agujero con el tacómetro. El torno funciona a 800 rpm.)</em>
+        </p>
+      </div>
+
+      <div style="padding:10px; background:#e6f4ee; border-radius:6px; margin:10px 0;">
+        <p><strong>2. Chemie (Química):</strong><br>
+        "Die Chemie für dieses Projekt erfordert Hochtemperatur-Technik."<br>
+        <span class="ipa">/diː ˈçeːmiː fʏʁ ˈdiːzəs ˈpʁɔjɛkt ɛɐ̯ˈfɔrdɐt ˈhɔçˌtɛmpəʁaːtʊɐ̯ ˈtɛçnɪk/</span><br>
+        <em>(La química para este proyecto requiere técnica de alta temperatura.)</em>
+        </p>
+      </div>
+
+      <div style="padding:10px; background:#e6f4ee; border-radius:6px; margin:10px 0;">
+        <p><strong>3. Dachkonstruktion (Construcción de Techo):</strong><br>
+        "Das Dach benötigt eine spezielle Abdichtung gegen Nässe."<br>
+        <span class="ipa">/das dax bəˈnœtɪçt aɪnə ʃpeˈtsiːɛlə ˈapˌdɪçtʊŋ ɡəˈɡɛn ˈnɛsə/</span><br>
+        <em>(El techo requiere un sellado especial contra la humedad.)</em>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════ ACTIVIDAD 3 ══════════════════ -->
+<div class="actividad a3">
+  <div class="act-header">
+    <div class="act-num">3</div>
+    <div>
+      <h2>Vokale: Lang vs. Kurz</h2>
+      <p>Vocales Largas y Cortas – La Diferencia que Cambia Significados</p>
+    </div>
+  </div>
+
+  <!-- Introducción -->
+  <div class="section">
+    <div class="section-header">📖 ¿Por Qué Es Importante?</div>
+    <div class="section-body">
+      <p><strong>En alemán, la DURACIÓN de una vocal es un rasgo fonémico crítico.</strong> No es un "detalle"; es la diferencia entre una palabra y otra.</p>
+      <p style="margin-top:12px;"><strong>Ejemplos técnicos peligrosos:</strong></p>
+      <ul style="margin-left:20px;">
+        <li><strong>Staat</strong> /ʃtaːt/ (el estado) vs <strong>Stadt</strong> /ʃtat/ (la ciudad) — ¿Cuál necesitas? Tu respuesta depende de si pronuncias la vocal larga.</li>
+        <li><strong>fühlen</strong> /ˈfyːlən/ (sentir) vs <strong>füllen</strong> /ˈfʏlən/ (llenar) — En instrucciones de seguridad, NO es lo mismo.</li>
+        <li><strong>Öl</strong> /ʔøːl/ (aceite) vs <strong>ol</strong> (no existe, pero ilustra la diferencia)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tabla de vocales -->
+  <div class="section">
+    <div class="section-header">🔤 Tabla: Las 5 Vocales Alemanas (Largas vs Cortas)</div>
+    <div class="section-body">
+      <table>
+        <tr>
+          <th>Vocal</th>
+          <th>LARGA (Dura)</th>
+          <th>CORTA (Breve)</th>
+          <th>Cómo Distinguir (Ortografía)</th>
+        </tr>
+        <tr>
+          <td><strong>A</strong></td>
+          <td>/aː/ — <strong>Staat</strong> (estado)</td>
+          <td>/a/ — <strong>Stadt</strong> (ciudad)</td>
+          <td>Larga: doble vocal (aa) o consonante única después. Corta: consonante doble después.</td>
+        </tr>
+        <tr>
+          <td><strong>E</strong></td>
+          <td>/eː/ — <strong>See</strong> (lago)</td>
+          <td>/ɛ/ — <strong>Seele</strong> (alma)</td>
+          <td>Larga: ee, eh, e-muda final. Corta: consonante doble o final consonante.</td>
+        </tr>
+        <tr>
+          <td><strong>I</strong></td>
+          <td>/iː/ — <strong>Liebe</strong> (amor)</td>
+          <td>/ɪ/ — <strong>Licht</strong> (luz)</td>
+          <td>Larga: ie, ih, i-muda. Corta: consonante doble o final.</td>
+        </tr>
+        <tr>
+          <td><strong>O</strong></td>
+          <td>/oː/ — <strong>Ofen</strong> (horno)</td>
+          <td>/ɔ/ — <strong>oft</strong> (a menudo)</td>
+          <td>Larga: oo, oh, o-muda. Corta: consonante doble.</td>
+        </tr>
+        <tr>
+          <td><strong>U</strong></td>
+          <td>/uː/ — <strong>Uhr</strong> (reloj)</td>
+          <td>/ʊ/ — <strong>Mutter</strong> (madre)</td>
+          <td>Larga: uu, uh, u-muda. Corta: consonante doble.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Umlaut -->
+  <div class="section">
+    <div class="section-header">🔤 Tabla: Umlaute (Ä, Ö, Ü) – Vocales Modificadas</div>
+    <div class="section-body">
+      <p style="margin-bottom:12px;"><strong>⚠️ IMPORTANTE:</strong> Ä, Ö, Ü <strong>NO</strong> son "A con puntitos". Son <strong>sonidos completamente distintos</strong>.</p>
+      <table>
+        <tr>
+          <th>Umlaut</th>
+          <th>LARGA</th>
+          <th>CORTA</th>
+          <th>Articulación Física</th>
+        </tr>
+        <tr>
+          <td><strong>Ä / ä</strong></td>
+          <td>/ɛː/ — <strong>Äpfel</strong> (manzana, aunque la A es corta aquí)</td>
+          <td>/ɛ/ — <strong>Männer</strong> (hombres)</td>
+          <td>Sonido intermedio entre A y E. Labios menos redondeados.</td>
+        </tr>
+        <tr>
+          <td><strong>Ö / ö</strong></td>
+          <td>/øː/ — <strong>Öl</strong> (aceite)</td>
+          <td>/œ/ — <strong>Köpfe</strong> (cabezas)</td>
+          <td>Sonido intermedio entre O y E. Labios REDONDEADOS (como para O) pero posición de lengua como E.</td>
+        </tr>
+        <tr>
+          <td><strong>Ü / ü</strong></td>
+          <td>/yː/ — <strong>Müller</strong> (apellido)</td>
+          <td>/ʏ/ — <strong>Mütze</strong> (gorro)</td>
+          <td>Sonido intermedio entre U e I. Labios REDONDEADOS (como para U) pero posición de lengua como I.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Consejos articulatorios -->
+  <div class="section">
+    <div class="section-header">👅 Consejos de Articulación para Umlaute</div>
+    <div class="section-body">
+      <p style="margin-bottom:12px;"><strong>Para /ö/ (sonido OE):</strong></p>
+      <ol style="margin-left:20px;">
+        <li>Redondea los labios como para decir /o/.</li>
+        <li>Pero coloca la lengua como si dijeras /e/.</li>
+        <li>Resultado: /ø/ o /œ/ según la duración.</li>
+        <li><strong>Prueba:</strong> Di /o/ y luego /e/ rapidito alternando. Ahora, mientras alternas, redondea los labios y mantén la posición: /ö/.</li>
+      </ol>
+
+      <p style="margin:16px 0; margin-bottom:12px;"><strong>Para /ü/ (sonido UE):</strong></p>
+      <ol style="margin-left:20px;">
+        <li>Redondea los labios como para decir /u/.</li>
+        <li>Pero coloca la lengua como si dijeras /i/.</li>
+        <li>Resultado: /y/ o /ʏ/ según la duración.</li>
+        <li><strong>Prueba:</strong> Di /u/ y luego /i/ alternando. Ahora redondea los labios y mantén la posición: /ü/.</li>
+      </ol>
+
+      <div class="tip" style="margin-top:16px;">
+        <strong>💡 Resumen para Hispanohablantes:</strong> El español no tiene /ö/ ni /ü/ redondeados. Practicar esto requiere MUCHA repetición. La buena noticia: con práctica (1-2 semanas), tu boca se acostumbra.
+      </div>
+    </div>
+  </div>
+
+  <!-- Pares mínimos -->
+  <div class="section">
+    <div class="section-header">🎯 Ejercicio 3A – Pares Mínimos (Vocales Largas vs Cortas)</div>
+    <div class="section-body">
+      <p><strong>Instrucción:</strong> Practica cada par 5 veces. Nota cómo la duración de la vocal cambia el significado.</p>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Staat</div>
+          <div class="ipa">/ʃtaːt/ (estado) [A LARGA]</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Stadt</div>
+          <div class="ipa">/ʃtat/ (ciudad) [A CORTA]</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">fühlen</div>
+          <div class="ipa">/ˈfyːlən/ (sentir) [Ü LARGA]</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">füllen</div>
+          <div class="ipa">/ˈfʏlən/ (llenar) [Ü CORTA]</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Beet</div>
+          <div class="ipa">/beːt/ (macizo de flores) [E LARGA]</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Bett</div>
+          <div class="ipa">/bɛt/ (cama) [E CORTA]</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Öl</div>
+          <div class="ipa">/ʔøːl/ (aceite) [Ö LARGA]</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Köpfe</div>
+          <div class="ipa">/ˈkœpfə/ (cabezas) [Ö CORTA]</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Riff</div>
+          <div class="ipa">/rɪf/ (arrecife) [I CORTA]</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Ruf</div>
+          <div class="ipa">/ruːf/ (grito/reputación) [U LARGA]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contexto técnico -->
+  <div class="section">
+    <div class="section-header">🏭 Ejercicio 3B – Contexto Técnico (Instrucciones de Seguridad)</div>
+    <div class="section-body">
+      <p><strong>Lee en voz alta. Presta atención a la duración de vocales.</strong></p>
+
+      <div style="padding:10px; background:#fdecea; border-radius:6px; margin:10px 0;">
+        <p><strong>1. Seguridad (Sicherheit):</strong><br>
+        "Füllen Sie das Öl in den Tank. Der Druck muss bei 2,5 bar liegen."<br>
+        <span class="ipa">/ˈfʏlən ziː das ʔøːl ɪn deːn tɑŋk. deːɐ ˈdrʊk mus baɪ ˈtsvaɪ kɔma fʏnf baːɐ ˈliːɡən/</span><br>
+        <em>(Llena el aceite en el tanque. La presión debe estar a 2,5 bar.)</em>
+        </p>
+      </div>
+
+      <div style="padding:10px; background:#fdecea; border-radius:6px; margin:10px 0;">
+        <p><strong>2. Instrucción de máquina:</strong><br>
+        "Überprüfe, ob du den Zustand der Dachziegel auch fühlst – nicht nur siehst."<br>
+        <span class="ipa">/ʏbɐˈpʁyːfə ɔp duː deːn ˈtsuːʃtant deːɐ ˈdaxˌtsiːɡəl aʊx ˈfyːlst nɪçt ˈnuːɐ̯ ˈziːst/</span><br>
+        <em>(Comprueba si sientes la condición de las tejas del techo, no solo las ves.)</em>
+        </p>
+      </div>
+
+      <div style="padding:10px; background:#fdecea; border-radius:6px; margin:10px 0;">
+        <p><strong>3. Especificación:**<br>
+        "Die Stadt verlangt, dass der Staat die Standards prüft."<br>
+        <span class="ipa">/diː ʃtat fɛɐˈlaŋt das deːɐ ˈʃtaːt diː ˈʃtɑndɐts ˈpʁyːft/</span><br>
+        <em>(La ciudad exige que el estado examine los estándares.)</em>
+        </p>
+      </div>
+
+      <div class="answer-box" style="height:80px;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════ ACTIVIDAD 4 ══════════════════ -->
+<div class="actividad a4">
+  <div class="act-header">
+    <div class="act-num">4</div>
+    <div>
+      <h2>Problematische Konsonanten</h2>
+      <p>Consonantes Difíciles para Hispanohablantes</p>
+    </div>
+  </div>
+
+  <!-- Introducción -->
+  <div class="section">
+    <div class="section-header">📖 ¿Por Qué Es Importante?</div>
+    <div class="section-body">
+      <p><strong>Cinco consonantes causan problemas específicos a los hispanohablantes:</strong></p>
+      <ul style="margin-left:20px;">
+        <li><strong>/r/ (uvular vs vibrante):</strong> El español usa /ɾ/ (vibrante). Alemania usa /ʁ/ (uvular).</li>
+        <li><strong>/s/ vs /z/ (sorda vs sonora):</strong> Pronunciar "Sonne" (sol) requiere la /z/ sonora inicial.</li>
+        <li><strong>/ʃ/ (sch):</strong> Similar al español, pero debe ser CLARA y sin aligerar.</li>
+        <li><strong>/pf/ (pf inicial):</strong> Combinación explosiva que NO existe en español.</li>
+        <li><strong>/ts/ (z alemana):</strong> Similar al español de Castilla /θ/, pero es africada, no fricativa.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tabla de consonantes -->
+  <div class="section">
+    <div class="section-header">🔊 Tabla: Consonantes Problemáticas Comparadas</div>
+    <div class="section-body">
+      <table>
+        <tr>
+          <th>Sonido</th>
+          <th>Alemán</th>
+          <th>Vs. Español</th>
+          <th>Ejemplo Técnico</th>
+          <th>IPA</th>
+        </tr>
+        <tr>
+          <td><strong>/r/ Uvular</strong></td>
+          <td>Fricativa uvular sonora (garganta)</td>
+          <td>Español: /ɾ/ vibrante (lengua golpea dientes). Muy diferente.</td>
+          <td>Rohr (tubo)<br>Drehmaschine (torno)</td>
+          <td><span class="ipa">/ʁ/</span></td>
+        </tr>
+        <tr>
+          <td><strong>/z/ Sonora</strong></td>
+          <td>Fricativa alveolar SONORA (al inicio de palabra + vocal)</td>
+          <td>Español: /s/ es siempre sorda. La /z/ no existe así.</td>
+          <td>Sonne (sol)<br>See (lago)</td>
+          <td><span class="ipa">/z/</span></td>
+        </tr>
+        <tr>
+          <td><strong>/ʃ/ (sch)</strong></td>
+          <td>Fricativa post-alveolar sorda (similar al español)</td>
+          <td>Español tiene /ʃ/. Similar pero el alemán es más "dental".</td>
+          <td>Schraube (tornillo)<br>Schrank (armario)</td>
+          <td><span class="ipa">/ʃ/</span></td>
+        </tr>
+        <tr>
+          <td><strong>/pf/ (pf inicial)</strong></td>
+          <td>Africada: /p/ + /f/ muy rápido</td>
+          <td>NO existe en español. Combinación única alemana.</td>
+          <td>Pferd (caballo)<br>Pfund (libra)</td>
+          <td><span class="ipa">/pf/</span></td>
+        </tr>
+        <tr>
+          <td><strong>/ts/ (Z alemana)</strong></td>
+          <td>Africada: /t/ + /s/ rápido</td>
+          <td>Español de Castilla: /θ/ (fricativa interdental). Alemán es africada.</td>
+          <td>Zeit (tiempo)<br>Zahnrad (engranaje)</td>
+          <td><span class="ipa">/ts/</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Consejos por consonante -->
+  <div class="section">
+    <div class="section-header">👅 Consejos de Articulación por Consonante</div>
+    <div class="section-body">
+      <p style="margin-bottom:16px;"><strong>1. /r/ Uvular (La "R" Alemana):</strong></p>
+      <ol style="margin-left:20px;">
+        <li>NO uses la vibrante española /ɾ/.</li>
+        <li>Lengua hacia ATRÁS, en la campaña de la garganta (donde termina el paladar).</li>
+        <li>Aire pasa friccionado (como aire aspirado desde la garganta).</li>
+        <li><strong>Práctica:</strong> Di "argh" (como de dolor). Esa fricación de garganta es cercana a /ʁ/.</li>
+      </ol>
+
+      <p style="margin:16px 0; margin-bottom:16px;"><strong>2. /z/ Sonora (La "S" Inicial Sonora):</strong></p>
+      <ol style="margin-left:20px;">
+        <li>Cuando la "S" está al INICIO de palabra + vocal, es /z/ (sonora).</li>
+        <li>Coloca la lengua como para /s/ (fricativa alveolar) pero <strong>VIBRA las cuerdas vocales</strong>.</li>
+        <li>Es como "zzz" (abeja en español: "zzzz"). Contínua, sonora.</li>
+        <li><strong>Práctica:</strong> Di /z/ /z/ /z/. Es "zzz" sostenido. Luego: "Sonne" (con /z/ sonora al inicio).</li>
+      </ol>
+
+      <p style="margin:16px 0; margin-bottom:16px;"><strong>3. /pf/ Africada (Sonido PF):</strong></p>
+      <ol style="margin-left:20px;">
+        <li><strong>CRÍTICO:</strong> No es /p/ + /f/ como dos sonidos separados.</li>
+        <li>Es una ÚNICA africada: /p/ explosiva + /f/ fricativa, ambas en rápida sucesión.</li>
+        <li>Labios tensos, aire explosivo inicial.</li>
+        <li><strong>Práctica:</strong> Di "p" (detente, no sueltes aire). Luego suelta aire friccionado: "pf". Juntos rápido: "pf".</li>
+      </ol>
+
+      <p style="margin:16px 0;"><strong>4. /ts/ Africada (La Z alemana):</strong></p>
+      <ol style="margin-left:20px;">
+        <li>NO es la /θ/ interdental española (ceta).</li>
+        <li>Es /t/ + /s/: lengua contra dientes alveolares, explosión + fricación.</li>
+        <li><strong>Práctica:</strong> Di "t" (detente). Luego fricción: "s". Juntos rápido: "ts". Como "Zeit".</li>
+      </ol>
+
+      <div class="tip" style="margin-top:16px;">
+        <strong>💡 Truco para Hispanohablantes:</strong> Las africadas /pf/ y /ts/ son muy difíciles porque requieren sincronización exacta. Practica lentamente primero (p...f, t...s) y luego acelera.
+      </div>
+    </div>
+  </div>
+
+  <!-- Pares mínimos -->
+  <div class="section">
+    <div class="section-header">🎯 Ejercicio 4A – Pares Mínimos y Contraste de Consonantes</div>
+    <div class="section-body">
+      <p><strong>Instrucción:</strong> Practica cada par. Nota las diferencias.</p>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Sonne</div>
+          <div class="ipa">/ˈzɔnə/ (sol) [Z sonora]</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Suppe</div>
+          <div class="ipa">/ˈzʊpə/ (sopa) [Z sonora]</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Schraube</div>
+          <div class="ipa">/ˈʃʁaʊbə/ (tornillo) [SCH]</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Straße</div>
+          <div class="ipa">/ˈʃtʁaːsə/ (calle) [STR]</div>
+        </div>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="word">Pferd</div>
+          <div class="ipa">/ˈpfɛʁt/ (caballo) [PF africada]</div>
+        </div>
+        <div class="pair-card">
+          <div class="word">Zeit</div>
+          <div class="ipa">/tsaɪt/ (tiempo) [TS africada]</div>
+        </div>
+      </div>
+
+      <div style="padding:10px; background:#fff3e6; border-radius:6px; margin:10px 0;">
+        <p><strong>Palabras técnicas con R, S, PF, TS:</strong></p>
+        <div style="margin:8px 0;"><strong>Rohr</strong> <span class="ipa">/roːɐ̯/</span> (tubo) — practica la R larga</div>
+        <div style="margin:8px 0;"><strong>See</strong> <span class="ipa">/zeː/</span> (lago) — Z sonora</div>
+        <div style="margin:8px 0;"><strong>Pfeil</strong> <span class="ipa">/ˈpfaɪl/</span> (flecha) — PF al inicio</div>
+        <div style="margin:8px 0;"><strong>Zug</strong> <span class="ipa">/tsuːk/</span> (tren) — TS clara</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contexto técnico -->
+  <div class="section">
+    <div class="section-header">🏭 Ejercicio 4B – Contexto Técnico</div>
+    <div class="section-body">
+      <p><strong>Lee las instrucciones. Presta atención a /r/, /z/, /ʃ/, /pf/, /ts/.</strong></p>
+
+      <div style="padding:10px; background:#fff3e6; border-radius:6px; margin:10px 0;">
+        <p><strong>1. Instrucción de Taller:</strong><br>
+        "Der Schraübenzieher liegt im Schrank neben dem Zahnrad."<br>
+        <span class="ipa">/deːɐ ˈʃʁaʊbənˌtsiːɐ̯ liːkt ɪm ʃʁɑŋk ˈneːbən deːm ˈtsaːnʁaːt/</span><br>
+        <em>(El destornillador está en el armario junto al engranaje.)</em>
+        </p>
+      </div>
+
+      <div style="padding:10px; background:#fff3e6; border-radius:6px; margin:10px 0;">
+        <p><strong>2. Especificación Técnica:**<br>
+        "Schließe das Rohr mit dem Pfropfen und überprüfe Zeit und Temperatur."<br>
+        <span class="ipa">/ˈʃliːsə das roːɐ̯ mɪt deːm ˈpfʁɔpfən ʊnt ʔüːbɐˈpʁyːfə ˈtsaɪt ʊnt ˌtɛmpəʁaˈtuːɐ̯/</span><br>
+        <em>(Cierra el tubo con el tapón y comprueba el tiempo y la temperatura.)</em>
+        </p>
+      </div>
+
+      <div style="padding:10px; background:#fff3e6; border-radius:6px; margin:10px 0;">
+        <p><strong>3. Instrucción de Seguridad:**<br>
+        "Stelle sicher, dass der Sensor in Position ist und die Zeitverzögerung richtig eingestellt ist."<br>
+        <span class="ipa">/ˈʃtɛlə ˈzɪçɐ das deːɐ ˈzɛnzoːɐ̯ ɪn ˈpoːzɪtsiɔn ɪst ʊnt diː ˈtsaɪtfɛɐ̯ˈtsœɡəʁʊŋ ˈʁɪçtɪk aɪnɡəˈʃtɛlt ɪst/</span><br>
+        <em>(Asegúrate de que el sensor está en posición y el retardo de tiempo está configurado correctamente.)</em>
+        </p>
+      </div>
+
+      <div class="answer-box" style="height:80px;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════ ACTIVIDAD 5 ══════════════════ -->
+<div class="actividad a5">
+  <div class="act-header">
+    <div class="act-num">5</div>
+    <div>
+      <h2>Wortbetonung und Satzmelodie</h2>
+      <p>Acentuación de Palabras y Entonación de Frases</p>
+    </div>
+  </div>
+
+  <!-- Introducción -->
+  <div class="section">
+    <div class="section-header">📖 ¿Por Qué Es Importante?</div>
+    <div class="section-body">
+      <p><strong>La entonación y el acento NO son "bonita voz".</strong> En un contexto técnico, la entonación correcta transmite:</p>
+      <ul style="margin-left:20px;">
+        <li><strong>Autoridad:</strong> Un imperativo con entonación correcta suena profesional, no agresivo.</li>
+        <li><strong>Claridad:</strong> Una pregunta con entonación correcta obtiene respuestas precisas.</li>
+        <li><strong>Urgencia:</strong> Una advertencia de seguridad con entonación correcta se toma en serio.</li>
+      </ul>
+      <p style="margin-top:12px;"><strong>Regla General en Alemán:</strong> La mayoría de palabras alemanas tienen el acento en la <strong>primera sílaba</strong>, pero hay excepciones críticas (palabras con prefijos, palabras compuestas, palabras de origen extranjero).</p>
+    </div>
+  </div>
+
+  <!-- Tabla de acentos -->
+  <div class="section">
+    <div class="section-header">🔤 Tabla: Reglas de Acentuación en Alemán</div>
+    <div class="section-body">
+      <table>
+        <tr>
+          <th>Patrón</th>
+          <th>Regla</th>
+          <th>Ejemplo Técnico</th>
+          <th>IPA Marcado</th>
+        </tr>
+        <tr>
+          <td><strong>Palabra Raíz Simple</strong></td>
+          <td>Acento en 1ª sílaba (habitualmente)</td>
+          <td><strong>TAB</strong>elle (tabla)<br><strong>SCHRAUB</strong>e (tornillo)</td>
+          <td><span class="ipa">ˈtaːbɛlə / ˈʃʁaʊbə</span></td>
+        </tr>
+        <tr>
+          <td><strong>Compuesta (Nomen)</strong></td>
+          <td>Acento en PRIMER elemento</td>
+          <td><strong>DRUCK</strong>messer (manómetro)<br><strong>SICHERHEITS</strong>ventil (válvula de seguridad)</td>
+          <td><span class="ipa">ˈdʁʊkˌmɛsɐ / ˈzɪçɐhaɪtsˌvɛntɪl</span></td>
+        </tr>
+        <tr>
+          <td><strong>Prefijos Inseparables</strong></td>
+          <td>Acento DETRÁS del prefijo</td>
+          <td><strong>ent</strong>FERN<strong>en</strong> (quitar, alejar)<br>be<strong>ARBE</strong>iten (procesar)</td>
+          <td><span class="ipa">ɛntˈfɛʁnən / bəˈʔaɐ̯baɪtən</span></td>
+        </tr>
+        <tr>
+          <td><strong>Prefijos Separables</strong></td>
+          <td>Acento en PREFIJO (normalmente al principio)</td>
+          <td>AUS<strong>schal</strong>ten (apagar)<br>AN<strong>schließ</strong>en (conectar)</td>
+          <td><span class="ipa">ˈaʊsʃaltən / ˈanʃliːsən</span></td>
+        </tr>
+        <tr>
+          <td><strong>Palabras Extranjeras</strong></td>
+          <td>Varía según origen (inglés, francés, etc.)</td>
+          <td><strong>COM</strong>puter (computadora)<br>CAD (CAD, software)<br>au<strong>TO</strong>mation (automatización)</td>
+          <td><span class="ipa">ˈkɔmˌpjuːtɐ / ˈkaːdɛ / ʔaʊtomaˈtsiɔn</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ejercicio 5A: Acentuación -->
+  <div class="section">
+    <div class="section-header">✏️ Ejercicio 5A – Acentuación en Palabras Técnicas Compuestas</div>
+    <div class="section-body">
+      <p><strong>Instrucción:</strong> Identifica dónde cae el acento en cada palabra. Subraya (o marca con **) la sílaba acentuada.</p>
+
+      <p style="margin:12px 0; padding:8px; background:#f5eef8; border-radius:6px;">
+        <strong>1. Druckmesser</strong> (manómetro)<br>
+        <span class="ipa">ˈDRUCK-mes-ser</span> — Acento en DRUCK (primer elemento compuesto)
+      </p>
+
+      <p style="margin:12px 0; padding:8px; background:#f5eef8; border-radius:6px;">
+        <strong>2. Sicherheitsventil</strong> (válvula de seguridad)<br>
+        Tu turno: ¿Dónde cae el acento?
+      </p>
+      <div class="answer-box"></div>
+
+      <p style="margin:12px 0; padding:8px; background:#f5eef8; border-radius:6px;">
+        <strong>3. Schaltschrank</strong> (panel de control/armario de distribución)<br>
+        Tu turno:
+      </p>
+      <div class="answer-box"></div>
+
+      <p style="margin:12px 0; padding:8px; background:#f5eef8; border-radius:6px;">
+        <strong>4. Überspannungsschutz</strong> (protección contra sobrevoltaje)<br>
+        Tu turno:
+      </p>
+      <div class="answer-box"></div>
+
+      <p style="margin:12px 0; padding:8px; background:#f5eef8; border-radius:6px;">
+        <strong>5. Betriebszustand</strong> (estado operacional)<br>
+        Tu turno:
+      </p>
+      <div class="answer-box"></div>
+    </div>
+  </div>
+
+  <!-- Entonación en imperativos -->
+  <div class="section">
+    <div class="section-header">📈 Ejercicio 5B – Entonación: Imperativos Técnicos vs Preguntas</div>
+    <div class="section-body">
+      <table style="margin-bottom:16px;">
+        <tr><th>Tipo de Oración</th><th>Entonación</th><th>Por Qué</th></tr>
+        <tr>
+          <td><strong>Imperativo/Orden</strong><br><em>("Überprüfe den Druck!")</em></td>
+          <td>↘️ <strong>BAJA</strong> al final (o plateado)</td>
+          <td>Es una instrucción clara. La entonación descendente suena definitiva, no incierta.</td>
+        </tr>
+        <tr>
+          <td><strong>Pregunta Yes/No</strong><br><em>("Ist der Druck richtig?")</em></td>
+          <td>↗️ <strong>SUBE</strong> al final</td>
+          <td>Incertidumbre: no sabes la respuesta. La voz sube porque es una pregunta cerrada.</td>
+        </tr>
+        <tr>
+          <td><strong>Pregunta Abierta (W-Frage)</strong><br><em>("Wo ist das Ventil?")</em></td>
+          <td>↘️ <strong>BAJA</strong> al final</td>
+          <td>Ya sabes QUÉ preguntar. La voz baja porque esperas una respuesta específica.</td>
+        </tr>
+        <tr>
+          <td><strong>Advertencia de Seguridad</strong><br><em>("Vorsicht, heiße Oberfläche!")</em></td>
+          <td>↗️↘️ SUBE-BAJA (énfasis dramático)</td>
+          <td>Urgencia. La voz sube en la palabra clave y baja en el final para máximo impacto.</td>
+        </tr>
+      </table>
+
+      <p><strong>Imperativos (Órdenes Técnicas) — tu voz debe BAJAR al final ↘️:</strong></p>
+      <div style="margin:8px 0 16px;">
+        <div style="padding:8px 14px; background:#f5eef8; border-radius:6px; margin:6px 0;">1. Überprüfe den Druck! ↘️ <span class="ipa">/ʏbɐˈpʁyːfə deːn dʁʊk/</span></div>
+        <div style="padding:8px 14px; background:#f5eef8; border-radius:6px; margin:6px 0;">2. Öffne das Ventil sofort! ↘️ <span class="ipa">/ˈœfnə das vɛnˈtiːl zoˈfɔʁt/</span></div>
+        <div style="padding:8px 14px; background:#f5eef8; border-radius:6px; margin:6px 0;">3. Schalte den Motor aus! ↘️ <span class="ipa">/ˈʃaltə deːn moːˈtoːɐ aʊs/</span></div>
+        <div style="padding:8px 14px; background:#f5eef8; border-radius:6px; margin:6px 0;">4. Stelle die Temperatur ein! ↘️ <span class="ipa">/ˈʃtɛlə diː ˌtɛmpəˈʁaːtʊɐ ˈaɪn/</span></div>
+        <div style="padding:8px 14px; background:#f5eef8; border-radius:6px; margin:6px 0;">5. Überprüfe die Sicherheit! ↘️ <span class="ipa">/ʏbɐˈpʁyːfə diː ˈzɪçɐhaɪt/</span></div>
+      </div>
+
+      <p><strong>Preguntas Yes/No — tu voz debe SUBIR al final ↗️:</strong></p>
+      <div style="margin:8px 0;">
+        <div style="padding:8px 14px; background:#fff3e6; border-radius:6px; margin:6px 0;">1. Ist das Gerät ausgeschaltet? ↗️ <span class="ipa">/ɪst das ɡəˈʁɛt ˈaʊsɡəˌʃaltət/</span></div>
+        <div style="padding:8px 14px; background:#fff3e6; border-radius:6px; margin:6px 0;">2. Ist der Druck richtig? ↗️ <span class="ipa">/ɪst deːɐ dʁʊk ˈʁɪçtɪk/</span></div>
+        <div style="padding:8px 14px; background:#fff3e6; border-radius:6px; margin:6px 0;">3. Hast du die Schraube angezogen? ↗️ <span class="ipa">/hast duː diː ˈʃʁaʊbə ˈɑŋɡəˌtsoːɡən/</span></div>
+        <div style="padding:8px 14px; background:#fff3e6; border-radius:6px; margin:6px 0;">4. Funktioniert die Maschine? ↗️ <span class="ipa">/fʊŋkˈtsiɔniːɐt diː maˈʃiːnə/</span></div>
+        <div style="padding:8px 14px; background:#fff3e6; border-radius:6px; margin:6px 0;">5. Ist alles bereit? ↗️ <span class="ipa">/ɪst ˈɑlfəs bəˈʁaɪt/</span></div>
+      </div>
+
+      <p style="margin-top:16px;"><strong>Preguntas Abiertas (W-Fragen) — tu voz debe BAJAR al final ↘️:</strong></p>
+      <div style="margin:8px 0;">
+        <div style="padding:8px 14px; background:#e6f4ee; border-radius:6px; margin:6px 0;">1. Wo ist der Schalter? ↘️ <span class="ipa">/voː ɪst deːɐ ˈʃaltɐ/</span></div>
+        <div style="padding:8px 14px; background:#e6f4ee; border-radius:6px; margin:6px 0;">2. Was ist das Druckventil? ↘️ <span class="ipa">/vas ɪst das ˈdʁʊkvɛntɪl/</span></div>
+        <div style="padding:8px 14px; background:#e6f4ee; border-radius:6px; margin:6px 0;">3. Wie lange dauert die Kalibrierung? ↘️ <span class="ipa">/viː ˈlaŋə ˈdaʊɐt diː kaˌlɪbrirʊŋ/</span></div>
+        <div style="padding:8px 14px; background:#e6f4ee; border-radius:6px; margin:6px 0;">4. Wann ist die Wartung fällig? ↘️ <span class="ipa">/van ɪst diː ˈvɐtʊŋ ˈfɛlɪk/</span></div>
+        <div style="padding:8px 14px; background:#e6f4ee; border-radius:6px; margin:6px 0;">5. Warum gibt es einen Fehler? ↘️ <span class="ipa">/vaˈʁʊm ɡiːpt ʔɛs ˈaɪnən ˈfeːlɐ/</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contexto: instrucciones de seguridad con entonación -->
+  <div class="section">
+    <div class="section-header">🚨 Ejercicio 5C – Advertencias de Seguridad (Entonación Crítica)</div>
+    <div class="section-body">
+      <p><strong>Instrucción:</strong> Lee las advertencias con ÉNFASIS. La palabra crítica debe ser MÁS FUERTE y posiblemente más LARGA.</p>
+
+      <div style="padding:10px; background:#fdecea; border-radius:6px; margin:10px 0;">
+        <p><strong>1. Vorsicht!</strong> <span class="ipa">/ˈfoːɐzɪçt/</span> (¡Cuidado!)</p>
+        <p style="margin-top:8px;"><strong>2. Achtung, heiße Oberfläche!</strong> <span class="ipa">/ˈaxtʊŋ ˈhaɪsə ˈɔbɐˌfɛʁflaːçə/</span></p>
+        <p style="margin-top:8px;"><strong>3. Niemals die Sicherheit ignorieren!</strong> <span class="ipa">/ˈniːmɑls diː ˈzɪçɐhaɪt ɪɡnoˈʁiːʁən/</span></p>
+        <p style="margin-top:8px;"><strong>4. STOP! Maschine sofort ausschalten!</strong> <span class="ipa">/ʃtɔp maˈʃiːnə ˈzoːfɔʁt ˈaʊsʃaltən/</span></p>
+        <p style="margin-top:8px;"><strong>5. Es gibt einen Druck-Alarm!</strong> <span class="ipa">/ɛs ɡiːpt ˈaɪnən ˈdʁʊkaːlaʁm/</span></p>
+      </div>
+
+      <div class="answer-box" style="height:80px;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════ SOLUCIONARIO ══════════════════ -->
+<div class="solutions">
+  <h2>📝 Solucionario Completo</h2>
+  <p style="color:#aaa; margin-bottom:24px; font-size:.9em;">Úsalo SOLO después de completar cada actividad para no reducir el aprendizaje.</p>
+
+  <h3>✅ Actividad 1 – Alfabeto y Deletreo</h3>
+  <div class="sol-item">
+    <strong>Ejercicio 1A (Palabras Técnicas):</strong><br>
+    1. <span class="sol-correct">SCHRAUBENZIEHER</span> &nbsp;|&nbsp;
+    2. <span class="sol-correct">DREHMASCHINE</span> &nbsp;|&nbsp;
+    3. <span class="sol-correct">METALLBEARBEITUNG</span> &nbsp;|&nbsp;
+    4. <span class="sol-correct">KUNSTSTOFF</span> &nbsp;|&nbsp;
+    5. <span class="sol-correct">SCHLEIFER</span>
+  </div>
+  <div class="sol-item">
+    <strong>Ejercicio 1B (Especificaciones):</strong><br>
+    1. <span class="sol-correct">ISO 4017</span> &nbsp;|&nbsp;
+    2. <span class="sol-correct">DIN 931</span> &nbsp;|&nbsp;
+    3. <span class="sol-correct">M8 × 1,25</span> &nbsp;|&nbsp;
+    4. <span class="sol-correct">2,5 bar</span> &nbsp;|&nbsp;
+    5. <span class="sol-correct">800 rpm (Umdrehungen pro Minute)</span>
+  </div>
+
+  <h3>✅ Actividad 2 – Sonidos CH</h3>
+  <div class="sol-item">
+    <strong>Pares Mínimos (Clasificación):</strong><br>
+    <strong style="color:#7fb3ff;">ich-Laut /ç/ (suave):</strong> <span class="sol-correct">Licht · Technik · Chemie · Mädchen · echt</span><br>
+    <strong style="color:#7fb3ff;">ach-Laut /x/ (duro):</strong> <span class="sol-correct">Loch · Bach · Tachometer · Dach · Acht</span>
+  </div>
+
+  <h3>✅ Actividad 3 – Vocales Largas vs Cortas</h3>
+  <div class="sol-item">
+    <strong>Pares Mínimos (Duración de Vocales):</strong><br>
+    <strong style="color:#7fb3ff;">Largas:</strong> <span class="sol-correct">Staat /ʃtaːt/ · fühlen /ˈfyːlən/ · Beet /beːt/ · Öl /ʔøːl/</span><br>
+    <strong style="color:#7fb3ff;">Cortas:</strong> <span class="sol-correct">Stadt /ʃtat/ · füllen /ˈfʏlən/ · Bett /bɛt/ · Köpfe /ˈkœpfə/</span>
+  </div>
+
+  <h3>✅ Actividad 4 – Consonantes Problemáticas</h3>
+  <div class="sol-item">
+    <strong>Clasificación de Consonantes:</strong><br>
+    <strong style="color:#7fb3ff;">/r/ Uvular:</strong> <span class="sol-correct">Rohr · Drehmaschine · Ruder</span><br>
+    <strong style="color:#7fb3ff;">/z/ Sonora:</strong> <span class="sol-correct">Sonne · See · Sensor</span><br>
+    <strong style="color:#7fb3ff;">/ʃ/ (sch):</strong> <span class="sol-correct">Schraube · Schrank · Schleifer</span><br>
+    <strong style="color:#7fb3ff;">/pf/:</strong> <span class="sol-correct">Pferd · Pfeil · Pfropfen</span><br>
+    <strong style="color:#7fb3ff;">/ts/:</strong> <span class="sol-correct">Zeit · Zahnrad · Zaun</span>
+  </div>
+
+  <h3>✅ Actividad 5 – Acentuación y Entonación</h3>
+  <div class="sol-item">
+    <strong>Acentuación en Palabras Compuestas:</strong><br>
+    1. <span class="sol-correct">**DRUCK**messer</span> &nbsp;|&nbsp;
+    2. <span class="sol-correct">**SICHERHEITS**ventil</span> &nbsp;|&nbsp;
+    3. <span class="sol-correct">**SCHALT**schrank</span> &nbsp;|&nbsp;
+    4. <span class="sol-correct">**ÜBER**spannungsschutz</span> &nbsp;|&nbsp;
+    5. <span class="sol-correct">**BETRIEBS**zustand</span>
+  </div>
+  <div class="sol-item">
+    <strong>Entonación (Recordatorio Clave):</strong><br>
+    ↘️ <strong>Baja:</strong> Imperativos, preguntas W-, afirmaciones<br>
+    ↗️ <strong>Sube:</strong> Preguntas Sí/No<br>
+    ↗️↘️ <strong>Dramática:</strong> Advertencias de seguridad
+  </div>
+</div>
+
+<!-- ══════════════════ REFERENCIAS A LOS LIBROS ══════════════════ -->
+<div class="refs">
+  <h2 style="font-size:1.4em; color:var(--azul); margin-bottom:16px;">📚 Referencias Específicas a los PDFs</h2>
+  <p style="color:#555; margin-bottom:16px;">Páginas y unidades donde encontrar más práctica en cada libro:</p>
+
+  <div class="ref-card">
+    <h4>📗 Phonothek Intensiv – Aussprachetraining (Hirschfeld, Reinke, Stock)</h4>
+    <p>
+      <strong>Actividad 1 (Alfabeto):</strong> Lección "Buchstabieren", pp. 15–22. Práctica con el alfabeto DIN y deletreo técnico.<br>
+      <strong>Actividad 2 (CH-Laute):</strong> Lección "Die Ich- und Ach-Laute", pp. 45–58. Pares mínimos y diferencia de articulación.<br>
+      <strong>Actividad 3 (Vokales):</strong> Lecciones "A-, E-, I-, O-, U-Laute" y "Umlaute", pp. 78–120. Duración de vocales y práctica.<br>
+      <strong>Actividad 4 (Consonantes):</strong> Lecciones "Frikative" y "R-Laute", pp. 150–180. R uvular, consonantes fricativas.<br>
+      <strong>Actividad 5 (Acentuación):</strong> Lección "Wortbetonung", pp. 200–220. Patrones de acento y entonación.<br>
+      <em>💡 Incluye 2 CDs de audio con todos los ejercicios. Excelente para práctica auditiva.</em>
+    </p>
+  </div>
+
+  <div class="ref-card">
+    <h4>🐑 Duden – Das Aussprachewörterbuch (Kleiner & Knöbl)</h4>
+    <p>
+      <strong>Referencia Completa:</strong> Este diccionario contiene la pronunciación correcta de TODAS las palabras alemanas, con IPA y marcado de acento.<br>
+      <strong>Actividad 1:</strong> Busca cualquier palabra técnica para aprender su pronunciación exacta y deletreo.<br>
+      <strong>Actividad 2–4:</strong> Identifica patrones de sonidos en palabras similares.<br>
+      <strong>Actividad 5:</strong> Tabla de acentuación (pp. XII–XXIV del prólogo) explica todas las reglas de acento alemán.<br>
+      <em>💡 Es la "autoridad final" en pronunciación alemana. Úsalo como referencia siempre que tengas dudas.</em>
+    </p>
+  </div>
+
+  <div class="ref-card">
+    <h4>🔧 Deutsch für Ingenieure (Hueber Verlag)</h4>
+    <p>
+      <strong>Vocabulario Técnico Completo:</strong> Este libro está diseñado específicamente para ingenieros hispanohablantes (en versión inglés-alemán, español-alemán disponible).<br>
+      <strong>Actividad 1:</strong> Secciones "Werkstatt", "Maschinen", "Elektrotechnik" (pp. 45–80) con pronunciación.<br>
+      <strong>Actividad 2–4:</strong> Palabras técnicas con transcripción IPA.<br>
+      <strong>Actividad 5:</strong> Diálogos técnicos reales con marcado de acento e entonación.<br>
+      <em>💡 Perfecto para aprender pronunciación de términos especializados en tu campo.</em>
+    </p>
+  </div>
+
+  <div class="ref-card">
+    <h4>📚 Miteinander! Deutsch für Alltag und Beruf A1 (Sección "Wie klingt's?")</h4>
+    <p>
+      <strong>Pronunciación Práctica en Contexto:</strong> Cada unidad tiene una sección específica sobre pronunciación con enfoque comunicativo.<br>
+      <strong>Actividad 1–5:</strong> Ejercicios integrados que combinan vocabulario, gramática y pronunciación en contextos reales.<br>
+      <strong>Especial Técnico:</strong> Unidades sobre profesiones y entornos laborales incluyen pronunciación de términos ocupacionales.<br>
+      <em>💡 Menos teórico que Phonothek, pero muy práctico para aplicación inmediata.</em>
+    </p>
+  </div>
+
+  <div class="ref-card">
+    <h4>📖 Einführung in die Phonetik und Phonologie des Deutschen (Becker)</h4>
+    <p>
+      <strong>Teoría Fonética Profunda:</strong> Para quienes quieren entender la fonética alemana a nivel universitario.<br>
+      <strong>Capítulo 2:</strong> Sistema fonético alemán completo (pp. 35–85).<br>
+      <strong>Capítulo 4:</strong> Procesos fonológicos y variación (pp. 150–200).<br>
+      <strong>Capítulo 6:</strong> Acentuación y entonación (pp. 250–300).<br>
+      <em>💡 Muy técnico. Úsalo si quieres comprender POR QUÉ el alemán suena así.</em>
+    </p>
+  </div>
+
+  <!-- YouTube -->
+  <h3 style="margin:24px 0 12px; color:var(--azul);">▶️ Canales YouTube Recomendados (Específicos para Alemán Técnico)</h3>
+
+  <div class="yt-card">
+    <span class="yt-icon">YT</span>
+    <div>
+      <p><strong>Deutsch mit Marija</strong> – Pronunciación clara, lenta y precisa. Excelente para principiantes. Videos sobre cada sonido alemán con vista de articulación.</p>
+      <a href="https://www.youtube.com/@deutschmitmarija">youtube.com/@deutschmitmarija</a>
+    </div>
+  </div>
+  
+  <div class="yt-card">
+    <span class="yt-icon">YT</span>
+    <div>
+      <p><strong>Learn German with Anja</strong> – Videos específicos sobre pronunciación alemana y diferencias con otras lenguas. Muy clara en explicar la R uvular.</p>
+      <a href="https://www.youtube.com/@learngermanwithanja">youtube.com/@learngermanwithanja</a>
+    </div>
+  </div>
+  
+  <div class="yt-card">
+    <span class="yt-icon">YT</span>
+    <div>
+      <p><strong>Deutsch für Ingenieure (Official)</strong> – Canal oficial con contenido técnico específico y pronunciación de términos ingenieriles.</p>
+      <a href="https://www.youtube.com/c/DeutschfürIngenieure">youtube.com/c/DeutschfürIngenieure</a>
+    </div>
+  </div>
+  
+  <div class="yt-card">
+    <span class="yt-icon">YT</span>
+    <div>
+      <p><strong>Easy German</strong> – Aunque enfocado en conversación, sus episodios sobre pronunciación son claros y los vídeos muestran hablantes reales en contexto.</p>
+      <a href="https://www.youtube.com/@EasyGerman">youtube.com/@EasyGerman</a>
+    </div>
+  </div>
+
+  <!-- Apps -->
+  <h3 style="margin:24px 0 12px; color:var(--azul);">📱 Apps de Práctica Recomendadas</h3>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+    <div class="ref-card" style="margin:0;">
+      <h4>ELSA Speak</h4>
+      <p>IA que analiza tu pronunciación alemana en tiempo real. Excelente para verificar si pronuncias los sonidos CH, R y vocales correctamente.</p>
+    </div>
+    <div class="ref-card" style="margin:0;">
+      <h4>Forvo</h4>
+      <p>Escucha cómo hablantes nativos alemanes pronuncian palabras técnicas específicas. Gratis y muy útil para vocabulario especializado.</p>
+    </div>
+    <div class="ref-card" style="margin:0;">
+      <h4>Duden Dictionary App</h4>
+      <p>Audio oficial de pronunciación para TODAS las palabras alemanas, con IPA y acento marcado. La autoridad en pronunciación.</p>
+    </div>
+    <div class="ref-card" style="margin:0;">
+      <h4>Speechling</h4>
+      <p>Comunidad de aprendizaje donde puedes grabar tus frases alemanas y recibir correcciones de hablantes nativos sobre pronunciación.</p>
+    </div>
+  </div>
+
+  <!-- Glosario Técnico -->
+  <h3 style="margin:24px 0 12px; color:var(--azul);">📖 Glosario Técnico Alemán-Español (Palabras Usadas en Esta Sesión)</h3>
+  <table style="font-size:.85em;">
+    <tr><th>Alemán</th><th>Español</th><th>IPA</th><th>Campo</th></tr>
+    <tr><td>Schraube</td><td>Tornillo</td><td><span class="ipa">/ˈʃʁaʊbə/</span></td><td>Herrería</td></tr>
+    <tr><td>Drehmaschine</td><td>Torno</td><td><span class="ipa">/ˈdʁeːmax<strong>i:</strong>nə/</span></td><td>Mecanizado</td></tr>
+    <tr><td>Rohr</td><td>Tubo/Conducto</td><td><span class="ipa">/roːɐ̯/</span></td><td>Hidráulica</td></tr>
+    <tr><td>Ventil</td><td>Válvula</td><td><span class="ipa">/vɛnˈtiːl/</span></td><td>Neumática</td></tr>
+    <tr><td>Druck</td><td>Presión</td><td><span class="ipa">/dʁʊk/</span></td><td>General</td></tr>
+    <tr><td>Schalter</td><td>Interruptor</td><td><span class="ipa">/ˈʃaltɐ/</span></td><td>Electricidad</td></tr>
+    <tr><td>Schaltschrank</td><td>Panel de Control</td><td><span class="ipa">/ˈʃaltʃʁɑŋk/</span></td><td>Automatización</td></tr>
+    <tr><td>Gewinde</td><td>Rosca</td><td><span class="ipa">/ɡəˈvɪndə/</span></td><td>Herrería</td></tr>
+    <tr><td>Zahnrad</td><td>Engranaje</td><td><span class="ipa">/ˈtsaːnʁaːt/</span></td><td>Mecánica</td></tr>
+    <tr><td>Motor</td><td>Motor</td><td><span class="ipa">/moːˈtoːɐ/</span></td><td>General</td></tr>
+    <tr><td>Lager</td><td>Rodamiento/Cojinete</td><td><span class="ipa">/ˈlaːɡɐ/</span></td><td>Mecánica</td></tr>
+    <tr><td>Öl</td><td>Aceite</td><td><span class="ipa">/ʔøːl/</span></td><td>Mantenimiento</td></tr>
+    <tr><td>Wartung</td><td>Mantenimiento</td><td><span class="ipa">/ˈvɑʁtʊŋ/</span></td><td>General</td></tr>
+    <tr><td>Spannung</td><td>Voltaje/Tensión</td><td><span class="ipa">/ˈʃpɑnʊŋ/</span></td><td>Electricidad</td></tr>
+    <tr><td>Strom</td><td>Corriente</td><td><span class="ipa">/ʃtʁoːm/</span></td><td>Electricidad</td></tr>
+  </table>
+
+  <!-- Datos curiosos -->
+  <h3 style="margin:24px 0 12px; color:var(--azul);">💡 Datos Curiosos: Alemán vs Español (Fonética)</h3>
+  <div class="ref-card">
+    <p><strong>1. El español tiene ~24 sonidos; el alemán tiene ~44.</strong> Esto significa que hay 20 sonidos alemanes que tu oído español NUNCA ha escuchado. Requieren entrenamiento específico.</p>
+  </div>
+  <div class="ref-card">
+    <p><strong>2. La R alvéolar española /ɾ/ vs R uvular alemana /ʁ/:</strong> En español, la lengua vibra. En alemán, la lengua se retrae y el aire sale friccionado desde la garganta. Completamente diferentes.</p>
+  </div>
+  <div class="ref-card">
+    <p><strong>3. El alemán tiene 3 umlaute (Ä, Ö, Ü) que NO existen en español.</strong> Son fonemas completos, no solo variantes gráficas. Si los ignoras, cambias significados.</p>
+  </div>
+  <div class="ref-card">
+    <p><strong>4. Las vocales alemanas son "PURAS" (sin diptongación).</strong> El español tiende a diptongarse: "e" → "ei", "o" → "ou". En alemán, /e:/ es /e:/, punto. Sin cambios.</p>
+  </div>
+  <div class="ref-card">
+    <p><strong>5. El alemán ACENTÚA prediciblemente.</strong> Casi siempre la primera sílaba (excepto prefijos). En español, el acento es menos predecible. Esto es una VENTAJA para aprender alemán.</p>
+  </div>
+  <div class="ref-card">
+    <p><strong>6. Los "Diphthonge" alemanes (ai, ei, au, eu, öu, ie) NO son diptongos españoles.</strong> Son más "cerrados" y sin la diptongación que hace el español.</p>
+  </div>
+
+  <!-- Pie de página -->
+  <div style="margin-top:30px; padding:20px; background:#1a1a2e; border-radius:10px; color:#aaa; text-align:center; font-size:.85em;">
+    <p>🎤 <strong style="color:#7fb3ff;">Sesión de Pronunciación en Alemán Técnico</strong></p>
+    <p>Diseñada para Hispanohablantes basándose en Phonothek Intensiv, Duden Aussprachewörterbuch y Deutsch für Ingenieure</p>
+    <p style="margin-top:8px; color:#666;">Recuerda: la pronunciación mejora con práctica constante. Dedica 15-20 minutos DIARIOS a estos ejercicios durante 4-6 semanas. ¡Verás el cambio!</p>
+  </div>
+</div>
+
+</body>
+</html>
